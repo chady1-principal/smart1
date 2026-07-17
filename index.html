@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스마트폰 꿀팁 매뉴얼</title>
+    <!-- Tailwind CSS Load -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f4f4f5; /* Light gray background to reduce glare */
+            color: #18181b; /* Very dark gray for high contrast text */
+            word-break: keep-all; /* Prevents Korean words from breaking awkwardly */
+        }
+
+        /* High contrast button styles */
+        .btn-primary {
+            background-color: #2563eb; /* Strong Blue */
+            color: #ffffff;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-kakao {
+            background-color: #FEE500;
+            color: #000000;
+        }
+        .btn-kakao:hover, .btn-kakao:focus {
+            background-color: #E5CF00;
+        }
+
+        .btn-camera {
+            background-color: #10B981; /* Strong Green */
+            color: #ffffff;
+        }
+        .btn-camera:hover, .btn-camera:focus {
+            background-color: #059669;
+        }
+
+        .btn-settings {
+            background-color: #6B7280; /* Strong Gray */
+            color: #ffffff;
+        }
+        .btn-settings:hover, .btn-settings:focus {
+            background-color: #4B5563;
+        }
+
+        /* Smooth page transitions */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Large typography utilities */
+        .text-huge { font-size: 2.5rem; line-height: 1.2; font-weight: 900; }
+        .text-very-large { font-size: 1.8rem; line-height: 1.4; font-weight: 700; }
+        .text-large { font-size: 1.4rem; line-height: 1.6; font-weight: 400; }
+        
+        /* Card styles for content */
+        .tip-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-left: 8px solid #2563eb;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4 sm:p-8">
+
+    <div id="home-screen" class="page active w-full max-w-md mt-10">
+        <header class="text-center mb-12">
+            <h1 class="text-huge text-blue-800 mb-4 tracking-tight">📱<br>스마트폰<br>꿀팁 매뉴얼</h1>
+            <p class="text-large text-gray-700">궁금한 기능을 눌러보세요!</p>
+        </header>
+
+        <nav class="flex flex-col gap-6">
+            <button onclick="navigateTo('kakao')" class="btn-primary btn-kakao w-full py-8 px-6 rounded-2xl shadow-lg flex flex-col items-center justify-center border-4 border-yellow-500">
+                <span class="text-5xl mb-2">💬</span>
+                <span class="text-very-large">카카오톡 꿀팁</span>
+            </button>
+
+            <button onclick="navigateTo('camera')" class="btn-primary btn-camera w-full py-8 px-6 rounded-2xl shadow-lg flex flex-col items-center justify-center border-4 border-green-600">
+                <span class="text-5xl mb-2">📸</span>
+                <span class="text-very-large">카메라 꿀팁</span>
+            </button>
+
+            <button onclick="navigateTo('settings')" class="btn-primary btn-settings w-full py-8 px-6 rounded-2xl shadow-lg flex flex-col items-center justify-center border-4 border-gray-600">
+                <span class="text-5xl mb-2">⚙️</span>
+                <span class="text-very-large">기본 설정 꿀팁</span>
+            </button>
+        </nav>
+    </div>
+
+    <div id="kakao-screen" class="page w-full max-w-md mt-4">
+        <header class="mb-8 flex items-center justify-between sticky top-0 bg-[#f4f4f5] py-4 z-10">
+            <h2 class="text-huge text-[#E5CF00] stroke-black" style="-webkit-text-stroke: 1px black;">💬 카카오톡</h2>
+            <button onclick="navigateTo('home')" class="btn-primary py-3 px-5 rounded-xl text-large font-bold">돌아가기</button>
+        </header>
+
+        <main>
+            <div class="tip-card" style="border-left-color: #FEE500;">
+                <h3 class="text-very-large mb-3 text-black">1. 글씨 크기 키우기</h3>
+                <p class="text-large text-gray-800">
+                    글씨가 작아서 불편하시죠?<br>
+                    <strong>[설정] ➔ [화면] ➔ [글자크기/폰트]</strong> 순서로 들어가면 글씨를 아주 크게 만들 수 있습니다.
+                </p>
+            </div>
+
+            <div class="tip-card" style="border-left-color: #FEE500;">
+                <h3 class="text-very-large mb-3 text-black">2. 핸드폰 가볍게 2번 흔들기</h3>
+                <p class="text-large text-gray-800">
+                    카카오톡을 켠 상태로 핸드폰을 가볍게 두 번 흔들어보세요. <strong>QR 체크인이나 결제 바코드</strong>를 바로 띄울 수 있도록 설정할 수 있습니다.<br>
+                    <strong>[설정] ➔ [기타] ➔ [흔들기]</strong>에서 설정하세요.
+                </p>
+            </div>
+
+            <div class="tip-card" style="border-left-color: #FEE500;">
+                <h3 class="text-very-large mb-3 text-black">3. 카카오톡 느려졌을 때</h3>
+                <p class="text-large text-gray-800">
+                    핸드폰이 느려졌다면 청소를 해보세요. 대화 내용은 그대로 남고, 불필요한 찌꺼기만 지워집니다.<br>
+                    <strong>[설정] ➔ [기타] ➔ [저장공간 관리] ➔ [캐시 데이터 삭제]</strong>를 누르세요.
+                </p>
+            </div>
+            <button onclick="navigateTo('home')" class="btn-primary w-full py-4 mt-6 rounded-xl text-large font-bold mb-10">처음으로 돌아가기</button>
+        </main>
+    </div>
+
+    <div id="camera-screen" class="page w-full max-w-md mt-4">
+        <header class="mb-8 flex items-center justify-between sticky top-0 bg-[#f4f4f5] py-4 z-10">
+            <h2 class="text-huge text-green-700">📸 카메라</h2>
+            <button onclick="navigateTo('home')" class="btn-primary py-3 px-5 rounded-xl text-large font-bold">돌아가기</button>
+        </header>
+
+        <main>
+            <div class="tip-card" style="border-left-color: #10B981;">
+                <h3 class="text-very-large mb-3 text-black">1. 안내선(격자) 켜기</h3>
+                <p class="text-large text-gray-800">
+                    사진을 삐뚤어지지 않게 찍고 싶다면 안내선을 켜보세요. 화면에 우물 정(井) 모양의 선이 생깁니다.<br>
+                    카메라 화면 상단의 <strong>[톱니바퀴(설정)] ➔ [수직/수평 안내선]</strong>을 켜주세요.
+                </p>
+            </div>
+
+            <div class="tip-card" style="border-left-color: #10B981;">
+                <h3 class="text-very-large mb-3 text-black">2. 손바닥 내밀어 사진 찍기</h3>
+                <p class="text-large text-gray-800">
+                    버튼을 누르기 힘들 때, 카메라를 향해 <strong>손바닥을 쫙 펴보세요.</strong> 3초 뒤에 자동으로 사진이 찍힙니다.<br>
+                    <strong>[카메라 설정] ➔ [촬영 방법] ➔ [손바닥 내밀기]</strong>를 켜두시면 됩니다.
+                </p>
+            </div>
+
+            <div class="tip-card" style="border-left-color: #10B981;">
+                <h3 class="text-very-large mb-3 text-black">3. 움직이는 사진(움짤) 만들기</h3>
+                <p class="text-large text-gray-800">
+                    사진 찍는 동그란 버튼(셔터)을 누른 채로 <strong>아래로 살짝 끌어내려 보세요.</strong> 움직이는 사진(GIF)이 만들어지거나 연속 촬영이 됩니다.
+                </p>
+            </div>
+            <button onclick="navigateTo('home')" class="btn-primary w-full py-4 mt-6 rounded-xl text-large font-bold mb-10">처음으로 돌아가기</button>
+        </main>
+    </div>
+
+    <div id="settings-screen" class="page w-full max-w-md mt-4">
+        <header class="mb-8 flex items-center justify-between sticky top-0 bg-[#f4f4f5] py-4 z-10">
+            <h2 class="text-huge text-gray-800">⚙️ 기본 설정</h2>
+            <button onclick="navigateTo('home')" class="btn-primary py-3 px-5 rounded-xl text-large font-bold">돌아가기</button>
+        </header>
+
+        <main>
+            <div class="tip-card" style="border-left-color: #6B7280;">
+                <h3 class="text-very-large mb-3 text-black">1. 화면 안 꺼지게 하기</h3>
+                <p class="text-large text-gray-800">
+                    기사를 읽는데 화면이 자꾸 까맣게 변하나요?<br>
+                    <strong>[설정] ➔ [디스플레이] ➔ [화면 자동 꺼짐 시간]</strong>을 누르시고 <strong>'5분'이나 '10분'</strong>으로 길게 바꿔주세요.
+                </p>
+            </div>
+
+            <div class="tip-card" style="border-left-color: #6B7280;">
+                <h3 class="text-very-large mb-3 text-black">2. 측면 버튼 두 번 누르기</h3>
+                <p class="text-large text-gray-800">
+                    핸드폰 옆면의 전원 버튼을 <strong>빠르게 두 번</strong> 누르면 카메라나 카카오톡이 바로 켜지게 할 수 있습니다.<br>
+                    <strong>[설정] ➔ [유용한 기능] ➔ [측면 버튼]</strong>에서 설정해 보세요.
+                </p>
+            </div>
+
+            <div class="tip-card" style="border-left-color: #6B7280;">
+                <h3 class="text-very-large mb-3 text-black">3. 돋보기 (화면 확대) 기능</h3>
+                <p class="text-large text-gray-800">
+                    작은 글씨나 사진을 크게 보고 싶을 때 유용합니다.<br>
+                    <strong>[설정] ➔ [접근성] ➔ [시각 보조] ➔ [확대]</strong> 기능을 켜주세요. 화면을 세 번 연속으로 톡톡톡 치면 돋보기처럼 커집니다.
+                </p>
+            </div>
+            <button onclick="navigateTo('home')" class="btn-primary w-full py-4 mt-6 rounded-xl text-large font-bold mb-10">처음으로 돌아가기</button>
+        </main>
+    </div>
+
+    <script>
+        // Function to handle smooth navigation between screens
+        function navigateTo(screenId) {
+            // 1. Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // 2. Scroll to top instantly
+            window.scrollTo(0, 0);
+
+            // 3. Show the requested page
+            const targetScreen = document.getElementById(screenId + '-screen');
+            if (targetScreen) {
+                targetScreen.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
